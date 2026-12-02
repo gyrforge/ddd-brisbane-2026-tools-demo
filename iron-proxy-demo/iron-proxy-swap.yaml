@@ -1,0 +1,34 @@
+# iron-proxy credential-swapping demo config
+# Uses plain HTTP proxy on port 8080 — transforms always apply to plain HTTP
+
+dns:
+  enabled: false
+
+proxy:
+  http_listen: ":8080"
+
+tls:
+  mode: "mitm"
+  ca_cert: "ca.crt"
+  ca_key: "ca.key"
+
+transforms:
+  - name: allowlist
+    config:
+      domains:
+        - "httpbin.org"
+
+  - name: secrets
+    config:
+      secrets:
+        - source:
+            type: env
+            var: DEMO_API_KEY
+          replace:
+            proxy_value: "proxy-token-123"
+            match_headers: ["Authorization"]
+          rules:
+            - host: "httpbin.org"
+
+log:
+  level: "debug"

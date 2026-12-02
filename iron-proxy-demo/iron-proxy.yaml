@@ -1,0 +1,24 @@
+# Minimal iron-proxy config for the demo:
+# - Tunnel (HTTP proxy) mode on port 18080
+# - SNI-only TLS (no CA certs needed — just passes through TLS)
+# - Only allows traffic to npm registry
+# - Everything else is blocked (default-deny)
+
+dns:
+  enabled: false
+
+proxy:
+  tunnel_listen: ":18080"
+
+tls:
+  mode: "sni-only"
+
+transforms:
+  - name: allowlist
+    config:
+      domains:
+        - "registry.npmjs.org"
+        - "*.npmjs.org"
+
+log:
+  level: "info"
